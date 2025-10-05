@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Line English Training — Formation d'anglais en ligne</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --blue-900: #0A4D9C;
+      --blue-700: #1461B6;
+      --blue-500: #2B7FD1;
+      --muted: #6B7280;
+      --bg-white: #ffffff;
+      --card: #f8fbff;
+      --maxw: 1150px;
+      --radius: 12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+    body{
+      background: linear-gradient(180deg, rgba(10,77,156,0.08) 0%, rgba(255,255,255,1) 40%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:sticky;top:0;background:transparent;z-index:40}
+    .logo {display:flex;align-items:center;gap:14px;}
+    .logo img{height:56px;display:block;}
+    .site-title{font-weight:700;color:var(--blue-900);font-size:16px}
+    .site-sub{font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:18px;align-items:center;}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px;border-radius:8px}
+    nav a:hover{color:var(--blue-700);background:rgba(43,127,209,0.06)}
+    .btn-primary{background:var(--blue-700);color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(43,127,209,0.12);}
+    .btn-ghost{border:1px solid var(--blue-700);color:var(--blue-700);padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;background:transparent;}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:28px;align-items:center;padding:36px 0;}
+    .hero h1{font-size:36px;color:var(--blue-900);margin:0 0 12px;font-family:Playfair Display,serif;}
+    .hero p{color:var(--muted);margin:0 0 20px;line-height:1.6;font-size:15px}
+    .feature-list{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;}
+    .feature{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600}
+
+    .card-hero{background:linear-gradient(180deg, rgba(10,77,156,0.04), rgba(10,77,156,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(10,77,156,0.04);}
+    .hero-img{border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,0.06);}
+    .hero-img img{width:100%;height:100%;display:block;object-fit:cover;}
+
+    /* Sections */
+    section{padding:40px 0;border-top:1px solid rgba(15,23,42,0.03);}
+    .section-title{color:var(--blue-900);margin:0 0 16px;font-size:20px;}
+    .lead{color:var(--muted);max-width:800px}
+
+    /* Layouts */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+    .program-card{background:var(--bg-white);padding:18px;border-radius:12px;border:1px solid rgba(13,65,145,0.06);}
+    .program-card h3{margin:0 0 8px;color:var(--blue-900)}
+    .small{font-size:13px;color:var(--muted)}
+
+    .schedule{display:flex;gap:14px;flex-wrap:wrap;}
+    .slot{background:var(--card);padding:14px;border-radius:10px;border-left:4px solid var(--blue-700);min-width:220px}
+
+    .team{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .avatar{width:120px;height:120px;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    .pricing-row{display:flex;gap:16px;align-items:stretch}
+    .price-card{flex:1;background:linear-gradient(180deg,#fff,#f8fbff);border-radius:12px;padding:18px;border:1px solid rgba(10,77,156,0.06);text-align:center}
+    .price{font-size:20px;color:var(--blue-900);font-weight:800;margin:8px 0}
+
+    /* FAQ */
+    details summary{cursor:pointer;font-weight:700;color:var(--blue-900);padding:10px 0}
+    details p{color:var(--muted);margin:8px 0 14px}
+
+    /* Footer CTA */
+    .footer-cta{display:flex;gap:12px;align-items:center;justify-content:center;padding:28px 0}
+
+    /* Floating WhatsApp button */
+    .whatsapp-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:999;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:linear-gradient(90deg,#25d366,#128C7E);
+      color:white;
+      padding:12px 14px;
+      border-radius:999px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.18);
+      text-decoration:none;
+      font-weight:700;
+      transform:translateY(0);
+      transition:transform .18s ease,opacity .18s;
+    }
+    .whatsapp-float img{height:20px;width:20px;display:inline-block}
+    .whatsapp-float:hover{transform:translateY(-4px)}
+
+    /* Page footer mention */
+    .site-note{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
+
+    /* Animations helper (text reveal) */
+    .reveal {opacity:0;transform:translateY(12px);transition:all .7s cubic-bezier(.2,.9,.25,1)}
+    .reveal.show {opacity:1;transform:translateY(0)}
+    .fade {opacity:0;transition:opacity .6s ease}
+    .fade.show {opacity:1}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr; text-align:center}
+      nav{display:none}
+      .grid-3{grid-template-columns:1fr}
+      .pricing-row{flex-direction:column}
+      .hero h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo" data-aos="fade-down">
+        <img src="logo.png" alt="Line English Training logo" onerror="this.style.display='none'">
+        <div>
+          <div class="site-title">Line English Training</div>
+          <div class="site-sub">Centre de formation d'anglais en ligne</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#horaires">Horaires</a>
+        <a href="#campagne">Campagne</a>
+        <a class="btn-primary" href="#inscription" onclick="openModal()">S'inscrire</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div data-aos="fade-right">
+          <h1 id="hero-title">Apprenez l'anglais depuis chez vous, avec un vrai professeur certifié !</h1>
+          <p class="lead">Cours en visioconférence (Zoom) — vagues matin et soir — programmes débutant, intermédiaire et avancé. Certificat officiel délivré en fin de cycle.</p>
+
+          <div style="display:flex;gap:12px;align-items:center" data-aos="fade-up" data-aos-delay="120">
+            <a class="btn-primary" href="#inscription" onclick="openModal()">S'inscrire maintenant</a>
+            <a class="btn-ghost" href="#programmes">Voir les programmes</a>
+          </div>
+
+          <div class="feature-list" data-aos="fade-up" data-aos-delay="220">
+            <div class="feature">📺 <span style="color:var(--muted);margin-left:6px">Cours en direct sur Zoom</span></div>
+            <div class="feature">👨‍🏫 <span style="color:var(--muted);margin-left:6px">Professeurs qualifiés</span></div>
+            <div class="feature">🏅 <span style="color:var(--muted);margin-left:6px">Certificat officiel</span></div>
+          </div>
+        </div>
+
+        <div class="hero-img" data-aos="zoom-in">
+          <img src="https://images.unsplash.com/photo-1584697964365-6a7a6c6b6a4a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0e9b4e1a7e7b2a2d2a4e6b8f2a2c2d8f" alt="Professeur en visioconférence">
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section id="apropos" data-aos="fade-up">
+        <h2 class="section-title">À propos</h2>
+        <p class="lead">Line English Training propose une formation d'anglais en ligne, basée sur la pratique orale, la correction continue et un suivi personnalisé. Nos cours sont conçus pour accompagner l'apprenant du niveau débutant au niveau professionnel grâce à une pédagogie progressive et interactive.</p>
+      </section>
+
+      <!-- Programmes -->
+      <section id="programmes" data-aos="fade-up">
+        <h2 class="section-title">Programmes & Tarifs</h2>
+
+        <div class="grid-3">
+          <article class="program-card" data-aos="fade-up" data-aos-delay="60">
+            <h3>Cycle 1 — Débutant</h3>
+            <div class="small">6 mois — Niveau visé : A2</div>
+            <p class="lead" style="color:var(--muted)">Bases, prononciation, présent simple, vocabulaire quotidien, dialogues pratiques.</p>
+            <div class="price">10 000 FCFA / mois</div>
+            <a class="btn-primary" onclick="openModal()">S'inscrire</a>
+          </article>
+
+          <article class="program-card" data-aos="fade-up" data-aos-delay="120">
+            <h3>Cycle 2 — Intermédiaire</h3>
+            <div class="small">6 mois — Niveau visé : B1–B2</div>
+            <p class="lead" style="color:var(--muted)">Discussions, présent perfect, vocabulaire professionnel, présentations orales.</p>
+            <div class="price">15 000 FCFA / mois</div>
+            <a class="btn-primary" onclick="openModal()">S'inscrire</a>
+          </article>
+
+          <article class="program-card" data-aos="fade-up" data-aos-delay="180">
+            <h3>Cycle 3 — Avancé</h3>
+            <div class="small">6 mois — Niveau visé : C1</div>
+            <p class="lead" style="color:var(--muted)">Rédaction avancée, débats, préparation TOEFL/IELTS, anglais professionnel.</p>
+            <div class="price">20 000 FCFA / mois</div>
+            <a class="btn-primary" onclick="openModal()">S'inscrire</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Horaires -->
+      <section id="horaires" data-aos="fade-up">
+        <h2 class="section-title">Horaires des cours</h2>
+        <div class="schedule">
+          <div class="slot" data-aos="fade-right"> <strong>Vague du matin</strong><div class="small">Lundi, Mercredi, Vendredi — 11h00 – 12h30</div></div>
+          <div class="slot" data-aos="fade-left"> <strong>Vague du soir</strong><div class="small">Lundi, Mercredi, Vendredi — 20h30 – 22h00</div></div>
+        </div>
+      </section>
+
+      <!-- Campagne -->
+      <section id="campagne" data-aos="fade-up">
+        <h2 class="section-title">Campagne d'inscriptions</h2>
+        <p class="lead" style="color:var(--muted)">La campagne d'inscriptions se déroule sur <strong>2 mois</strong> avant la rentrée. Inscrivez-vous rapidement : les places sont limitées à 50 apprenants par classe.</p>
+      </section>
+
+      <!-- Équipe -->
+      <section id="equipe" data-aos="fade-up">
+        <h2 class="section-title">Notre équipe (exemples)</h2>
+        <div class="team">
+          <div class="avatar" data-aos="fade-up"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=f3a7b1f2dfd9b6f4b4b6a8f1d1a6e8e2" alt="Professeur 1"></div>
+          <div class="avatar" data-aos="fade-up" data-aos-delay="80"><img src="https://images.unsplash.com/photo-1545996124-0d3f7b4a7f8b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6d4d7b0e3a5c2b1d1c2d3e4f5a6b7c8d" alt="Professeur 2"></div>
+          <div class="avatar" data-aos="fade-up" data-aos-delay="160"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc1c2d3e4f5a6b7c8d9e0f1a2b3c4d5" alt="Etudiant"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" data-aos="fade-up">
+        <h2 class="section-title">Questions fréquentes</h2>
+        <details>
+          <summary>Comment m'inscrire ?</summary>
+          <p class="lead" style="color:var(--muted)">Cliquez sur "S'inscrire", remplissez le formulaire, ou contactez-nous via WhatsApp pour finaliser votre inscription.</p>
+        </details>
+        <details>
+          <summary>Quels moyens de paiement ?</summary>
+          <p class="lead" style="color:var(--muted)">Mobile Money (MTN/Orange) ou paiement en personne à Brazzaville.</p>
+        </details>
+        <details>
+          <summary>Quel est le rythme des cours ?</summary>
+          <p class="lead" style="color:var(--muted)">3 séances par semaine, 1h30 chacune (Lundi, Mercredi, Vendredi).</p>
+        </details>
+
+        <div class="footer-cta" data-aos="fade-up">
+          <a class="btn-primary" onclick="openModal()">Réserver ma place</a>
+          <a class="btn-ghost" onclick="triggerWhatsApp()">Contact WhatsApp</a>
+        </div>
+      </section>
+
+      <div style="height:40px"></div> <!-- breathing space -->
+
+      <div class="site-note">Site officiel – Line English Training – 2025</div>
+
+    </main>
+  </div>
+
+  <!-- Floating WhatsApp button -->
+  <a href="#" id="whatsappFloat" class="whatsapp-float" aria-label="Contact WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    <span id="whatsappText">Nous contacter</span>
+  </a>
+
+  <!-- Modal Inscription -->
+  <div id="modalBack" style="position:fixed;inset:0;background:rgba(6,6,6,0.45);display:flex;align-items:center;justify-content:center;z-index:90;opacity:0;pointer-events:none;transition:all .18s;">
+    <div style="background:white;border-radius:12px;padding:22px;max-width:580px;width:94%;box-shadow:0 20px 60px rgba(10,77,156,0.12);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:16px;color:var(--blue-900)">Formulaire d'inscription</strong>
+        <button onclick="closeModal()" style="background:transparent;border:0;font-weight:700;cursor:pointer;color:var(--muted)">✕</button>
+      </div>
+
+      <form id="signupForm" onsubmit="submitForm(event)">
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="fullName" name="fullName" type="text" placeholder="Nom complet" required style="flex:1;padding:10px;border:1px solid #e6eefb;border-radius:8px">
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <input id="phone" name="phone" type="tel" placeholder="Numéro WhatsApp (ex: +242...)" required style="flex:1;padding:10px;border:1px solid #e6eefb;border-radius:8px">
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <select id="level" name="level" required style="flex:1;padding:10px;border:1px solid #e6eefb;border-radius:8px">
+            <option value="">Niveau souhaité</option>
+            <option>Débutant</option>
+            <option>Intermédiaire</option>
+            <option>Avancé</option>
+          </select>
+          <select id="wave" name="wave" required style="flex:1;padding:10px;border:1px solid #e6eefb;border-radius:8px">
+            <option value="">Vague préférée</option>
+            <option>Matin (11h00–12h30)</option>
+            <option>Soir (20h30–22h00)</option>
+          </select>
+        </div>
+        <div style="margin-bottom:10px">
+          <textarea id="note" name="note" rows="3" placeholder="Remarques (facultatif)" style="width:100%;padding:10px;border:1px solid #e6eefb;border-radius:8px"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="submit" class="btn-primary" style="border-radius:10px;padding:10px 14px">Envoyer l'inscription</button>
+          <button type="button" onclick="closeModal()" class="btn-ghost" style="border-radius:10px;padding:8px 12px">Annuler</button>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-top:10px">Après envoi, vous recevrez un message de confirmation sur WhatsApp.</div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:700, once:true, offset:100});
+
+    // Modal controls
+    const modalBack = document.getElementById('modalBack');
+    function openModal(){ modalBack.style.opacity = '1'; modalBack.style.pointerEvents = 'auto'; document.getElementById('fullName').focus(); }
+    function closeModal(){ modalBack.style.opacity = '0'; modalBack.style.pointerEvents = 'none'; }
+
+    // WhatsApp quick link handler
+    let whatsappNumber = "+242XXXXXXXXX"; // <-- REPLACE with your official number (include country code)
+    function formatNumber(n){ return n.replace(/\D/g,''); }
+
+    function openWhatsApp(prefilledText){
+      const num = formatNumber(whatsappNumber);
+      const text = encodeURIComponent(prefilledText || "Bonjour, je souhaite des informations sur Line English Training.");
+      const url = `https://wa.me/${num}?text=${text}`;
+      window.open(url,'_blank');
+    }
+
+    // Floating WhatsApp button behavior
+    document.getElementById('whatsappFloat').addEventListener('click', function(e){
+      e.preventDefault();
+      openWhatsApp("Bonjour, je souhaite m'inscrire / avoir des informations sur les cours.");
+    });
+
+    // Footer/contact WhatsApp triggers
+    function triggerWhatsApp(){ openWhatsApp(); }
+
+    // Form submission -> opens WhatsApp with collected info
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const level = document.getElementById('level').value;
+      const wave = document.getElementById('wave').value;
+      const note = document.getElementById('note').value.trim();
+      if(!name || !phone || !level || !wave){ alert('Veuillez remplir tous les champs requis.'); return; }
+
+      const msg = `Bonjour, je m'appelle ${name}. Je souhaite m'inscrire au niveau : ${level}. Vague : ${wave}. Numéro : ${phone}. Remarques : ${note || 'Aucune'}.`;
+      openWhatsApp(msg);
+      closeModal();
+      // Optionnel: ici tu peux aussi envoyer les données vers ton backend via fetch()
+    }
+
+    // Text reveal using intersection observer for elements with class 'reveal'
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('show'); io.unobserve(entry.target); }
+      });
+    }, {threshold: 0.15});
+    reveals.forEach(r => io.observe(r));
+
+    // Accessibility: close modal on ESC
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+    });
+
+    // Optional: collapse/show nav for mobile (kept simple)
+  </script>
+</body>
+</html>
